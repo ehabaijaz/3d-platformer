@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://ba2x71enacli7"]
+
+[ext_resource type="Script" uid="uid://cmsmt6xwtopuf" path="res://scenes/player.gd" id="1_3vyb7"]
+[ext_resource type="PackedScene" uid="uid://bctcp65yp8t3f" path="res://graphics/characters/godette/godette.glb" id="2_g2els"]
+[ext_resource type="PackedScene" uid="uid://d0emlwpf2jmeb" path="res://scenes/camera_controller.tscn" id="3_qhqgy"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_qhqgy"]
+
+[node name="Player" type="CharacterBody3D" unique_id=1617583944]
+script = ExtResource("1_3vyb7")
+
+[node name="Skin" parent="." unique_id=698772198 instance=ExtResource("2_g2els")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1429313798]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+shape = SubResource("CapsuleShape3D_qhqgy")
+
+[node name="CameraController" parent="." unique_id=1638285809 instance=ExtResource("3_qhqgy")]
+transform = Transform3D(1, 0, 0, 0, 0.90630776, 0.42261827, 0, -0.42261827, 0.90630776, 0, 1.4, 0)
